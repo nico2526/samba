@@ -1,0 +1,24 @@
+sudo apt install samba -y
+mkdir /srv/samba/share_name
+sudo chmod 777 share_name
+
+sudo nano /etc/samba/smb.conf
+
+[share_pranav]
+        comment = My Ubuntu Share
+        path = /srv/samba/share_pranav
+        browsable = yes
+        read only = no
+        guest ok = no
+        writable = yes
+        create mask = 0775
+        directory mask = 0775
+
+
+sudo smbpasswd -a your_username
+
+sudo ufw allow samba 
+
+sudo ufw reload
+
+sudo systemctl start smbd.service
